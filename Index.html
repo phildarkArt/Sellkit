@@ -5,32 +5,123 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SellKit - Marketing Made Easier</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#202334}
-header{background:#171a2e;color:white;padding:28px 20px;text-align:center}
-header h1{margin:0;font-size:30px}
-header p{color:#c8cbe0;margin:9px 0 0}
-main{max-width:700px;margin:25px auto;padding:0 16px}
-.panel,.result{background:white;padding:20px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 14px #0000000b}
-h2{font-size:20px;margin:0 0 18px}
-label{display:block;font-weight:bold;font-size:14px;margin:14px 0 7px}
-input,textarea,select{width:100%;padding:13px;border:1px solid #d8dbe5;border-radius:9px;font-size:15px;background:white}
-textarea{min-height:85px;resize:vertical}
-button{border:0;border-radius:9px;padding:13px 17px;font-size:15px;font-weight:bold;cursor:pointer}
-.generate{width:100%;background:#6254e7;color:white;margin-top:20px}
-.generate:active{opacity:.8}
-#results{display:none}
-.result h3{margin:0 0 12px;font-size:17px}
-.output{white-space:pre-wrap;line-height:1.6;font-size:14px;color:#41445a}
-.copy{background:#eeedff;color:#5143d5;margin-top:13px;padding:10px 14px;font-size:13px}
-footer{text-align:center;color:#777;font-size:12px;padding:20px}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  color: #202334;
+}
+
+header {
+  background: #171a2e;
+  color: white;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+header h1 { margin: 0; font-size: 30px; }
+header p { color: #c8cbe0; margin: 9px 0 0; }
+
+main {
+  max-width: 700px;
+  margin: 25px auto;
+  padding: 0 16px;
+}
+
+.panel, .result {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 14px #0000000b;
+}
+
+h2 { font-size: 20px; margin: 0 0 18px; }
+
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 14px 0 7px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d8dbe5;
+  border-radius: 9px;
+  font-size: 15px;
+  background: white;
+}
+
+textarea { min-height: 85px; resize: vertical; }
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 17px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.generate {
+  width: 100%;
+  background: #6254e7;
+  color: white;
+  margin-top: 20px;
+}
+
+.account-button {
+  background: #eeedff;
+  color: #5143d5;
+  margin: 10px 5px 0 0;
+}
+
+.copy {
+  background: #eeedff;
+  color: #5143d5;
+  margin-top: 13px;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+#results { display: none; }
+
+.result h3 { margin: 0 0 12px; font-size: 17px; }
+
+.output {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  font-size: 14px;
+  color: #41445a;
+}
+
+.status {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  padding: 20px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>SellKit</h1>
-<p>Turn your products into sales content.</p>
+  <h1>SellKit</h1>
+  <p>Turn your products into sales content.</p>
 </header>
 
 <main>
@@ -45,159 +136,199 @@ footer{text-align:center;color:#777;font-size:12px;padding:20px}
   <label for="authPassword">Password</label>
   <input type="password" id="authPassword" placeholder="At least 8 characters">
 
-  <button type="button" onclick="signUp()">Create account</button>
-  <button type="button" onclick="signIn()">Sign in</button>
-  <button type="button" onclick="signOut()">Sign out</button>
+  <button class="account-button" type="button" onclick="signUp()">Create account</button>
+  <button class="account-button" type="button" onclick="signIn()">Sign in</button>
+  <button class="account-button" type="button" onclick="signOut()">Sign out</button>
 
-  <p id="authMessage"></p>
+  <p class="status" id="authMessage">Connecting to SellKit accounts...</p>
 </section>
 
 <section class="panel">
-<h2>Create your marketing content</h2>
+  <h2>Create your marketing content</h2>
 
-<label for="product">Product name</label>
-<input id="product" placeholder="e.g. Classic Men's Sneakers">
+  <label for="product">Product name</label>
+  <input id="product" placeholder="e.g. Classic Men's Sneakers">
 
-<label for="description">Product description</label>
-<textarea id="description" placeholder="Describe what makes your product special"></textarea>
+  <label for="description">Product description</label>
+  <textarea id="description" placeholder="Describe what makes your product special"></textarea>
 
-<label for="price">Product price</label>
-<input id="price" placeholder="e.g. ₦25,000">
+  <label for="price">Product price</label>
+  <input id="price" placeholder="e.g. ₦25,000">
 
-<label for="audience">Target audience</label>
-<input id="audience" placeholder="e.g. Young men and women">
+  <label for="audience">Target audience</label>
+  <input id="audience" placeholder="e.g. Young men and women">
 
-<label for="platform">Marketing platform</label>
-<select id="platform">
-<option value="WhatsApp">WhatsApp</option>
-<option value="Instagram">Instagram</option>
-<option value="Facebook">Facebook</option>
-<option value="TikTok">TikTok</option>
-<option value="Multiple platforms">Multiple platforms</option>
-</select>
+  <label for="platform">Marketing platform</label>
+  <select id="platform">
+    <option value="WhatsApp">WhatsApp</option>
+    <option value="Instagram">Instagram</option>
+    <option value="Facebook">Facebook</option>
+    <option value="TikTok">TikTok</option>
+    <option value="Multiple platforms">Multiple platforms</option>
+  </select>
 
-<button class="generate" onclick="generateContent()">Generate my content</button>
+  <button class="generate" onclick="generateContent()">Generate my content</button>
 </section>
 
 <section id="results">
-<div class="result">
-<h3>Product description</h3>
-<div class="output" id="descriptionOut"></div>
-<button class="copy" onclick="copyText('descriptionOut')">Copy description</button>
-</div>
 
-<div class="result">
-<h3>Sales captions</h3>
-<div class="output" id="captionsOut"></div>
-<button class="copy" onclick="copyText('captionsOut')">Copy captions</button>
-</div>
+  <div class="result">
+    <h3>Product description</h3>
+    <div class="output" id="descriptionOut"></div>
+    <button class="copy" onclick="copyText('descriptionOut')">Copy description</button>
+  </div>
 
-<div class="result">
-<h3>WhatsApp sales message</h3>
-<div class="output" id="whatsappOut"></div>
-<button class="copy" onclick="copyText('whatsappOut')">Copy message</button>
-</div>
+  <div class="result">
+    <h3>Sales captions</h3>
+    <div class="output" id="captionsOut"></div>
+    <button class="copy" onclick="copyText('captionsOut')">Copy captions</button>
+  </div>
 
-<div class="result">
-<h3>Frequently asked questions</h3>
-<div class="output" id="faqsOut"></div>
-<button class="copy" onclick="copyText('faqsOut')">Copy FAQs</button>
-</div>
+  <div class="result">
+    <h3>WhatsApp sales message</h3>
+    <div class="output" id="whatsappOut"></div>
+    <button class="copy" onclick="copyText('whatsappOut')">Copy message</button>
+  </div>
 
-<div class="result">
-<h3>Hashtags</h3>
-<div class="output" id="hashtagsOut"></div>
-<button class="copy" onclick="copyText('hashtagsOut')">Copy hashtags</button>
-</div>
-<button class="generate" onclick="saveContent()">Save my content</button>
-<p id="saveMessage"></p>
+  <div class="result">
+    <h3>Frequently asked questions</h3>
+    <div class="output" id="faqsOut"></div>
+    <button class="copy" onclick="copyText('faqsOut')">Copy FAQs</button>
+  </div>
+
+  <div class="result">
+    <h3>Hashtags</h3>
+    <div class="output" id="hashtagsOut"></div>
+    <button class="copy" onclick="copyText('hashtagsOut')">Copy hashtags</button>
+  </div>
+
+  <div class="result">
+    <button class="generate" onclick="saveContent()">Save my content</button>
+    <p class="status" id="saveMessage"></p>
+  </div>
+
 </section>
 </main>
 
 <footer>SellKit · Better marketing starts here.</footer>
 
 <script>
-function generateContent(){
-const product=document.getElementById("product").value.trim();
-const description=document.getElementById("description").value.trim();
-const price=document.getElementById("price").value.trim();
-const audience=document.getElementById("audience").value.trim() || "customers";
-const platform=document.getElementById("platform").value;
+let hasGeneratedContent = false;
 
-if(!product || !description){
-alert("Please enter your product name and description.");
-return;
+function initSupabase() {
+  try {
+    if (!window.supabase) {
+      throw new Error("Supabase library did not load.");
+    }
+
+    window.sellkitSupabase = window.supabase.createClient(
+      "https://omgzjbzkcfltbtddihgk.supabase.co",
+      "sb_publishable_pRRIwYkQajhBjxhS3TbB7Q_QNn6oczO"
+    );
+
+    document.getElementById("authMessage").textContent =
+      "SellKit accounts are ready. You can sign in or create an account.";
+
+  } catch (error) {
+    document.getElementById("authMessage").textContent =
+      "Account connection error: " + error.message;
+  }
 }
 
-const priceText=price ? "Price: "+price : "";
-const details=description.endsWith(".") ? description : description+".";
-const cleanProduct=product;
+function generateContent() {
+  const product = document.getElementById("product").value.trim();
+  const description = document.getElementById("description").value.trim();
+  const price = document.getElementById("price").value.trim();
+  const audience = document.getElementById("audience").value.trim() || "customers";
+  const platform = document.getElementById("platform").value;
 
-const productDescription=
-"Meet "+cleanProduct+" — "+details+
-(price ? "\n\n"+priceText : "")+
-"\n\nMade for "+audience+", "+cleanProduct+" is worth considering if you're looking for quality and value.";
+  if (!product || !description) {
+    alert("Please enter your product name and description.");
+    return;
+  }
 
-const captions=
-"CAPTION 1 — PRODUCT SPOTLIGHT\n"+
-"Looking for something special? Meet "+cleanProduct+"! "+details+
-(price ? " Available for "+price+"." : "")+
-"\nSend us a message to make an enquiry.\n\n"+
-"CAPTION 2 — CUSTOMER APPEAL\n"+
-"Your next favourite purchase could be here! "+cleanProduct+" is designed with "+audience+" in mind. "+details+
-"\nInterested? Don't hesitate to reach out.\n\n"+
-"CAPTION 3 — CALL TO ACTION\n"+
-"Ready to make a good choice? Take a closer look at "+cleanProduct+"! "+
-details+
-(price ? "\nPrice: "+price : "")+
-"\nContact us today for more information.";
+  const priceText = price ? "Price: " + price : "";
+  const details = description.endsWith(".") ? description : description + ".";
 
-const whatsapp=
-"Hello! 👋\n\n"+
-"Thanks for your interest in "+cleanProduct+"!\n\n"+
-details+
-(price ? "\n\nPrice: "+price : "")+
-"\n\nWould you like to know more or place an order? We're happy to help!";
+  const productDescription =
+    "Meet " + product + " — " + details +
+    (price ? "\n\n" + priceText : "") +
+    "\n\nMade for " + audience + ", " + product +
+    " is worth considering if you're looking for quality and value.";
 
-const faqs=
-"Q: What is "+cleanProduct+"?\n"+
-"A: "+details+
-"\n\nQ: How much does it cost?\n"+
-"A: "+(price ? "The listed price is "+price+". Please contact the seller to confirm." : "Please contact us for the current price.")+
-"\n\nQ: How can I place an order?\n"+
-"A: Send the seller a message to enquire and discuss ordering.\n\n"+
-"Q: How can I get more information?\n"+
-"A: Contact the seller directly with any questions before purchasing.";
+  const captions =
+    "CAPTION 1 — PRODUCT SPOTLIGHT\n" +
+    "Looking for something special? Meet " + product + "! " + details +
+    (price ? " Available for " + price + "." : "") +
+    "\nSend us a message to make an enquiry.\n\n" +
 
-const hashtags=
-"#"+product.replace(/[^a-zA-Z0-9]/g,"")+
-" #ShopNow #ProductFinds #OnlineShopping #SmallBusiness #ShopLocal #QualityProducts";
+    "CAPTION 2 — CUSTOMER APPEAL\n" +
+    "Your next favourite purchase could be here! " + product +
+    " is designed with " + audience + " in mind. " + details +
+    "\nInterested? Don't hesitate to reach out.\n\n" +
 
-document.getElementById("descriptionOut").textContent=productDescription;
-document.getElementById("captionsOut").textContent=captions;
-document.getElementById("whatsappOut").textContent=whatsapp;
-document.getElementById("faqsOut").textContent=faqs;
-document.getElementById("hashtagsOut").textContent=hashtags;
+    "CAPTION 3 — CALL TO ACTION\n" +
+    "Ready to make a good choice? Take a closer look at " +
+    product + "! " + details +
+    (price ? "\nPrice: " + price : "") +
+    "\nContact us today for more information.";
 
-document.getElementById("results").style.display="block";
-document.getElementById("results").scrollIntoView({behavior:"smooth"});
+  const whatsapp =
+    "Hello! 👋\n\n" +
+    "Thanks for your interest in " + product + "!\n\n" +
+    details +
+    (price ? "\n\nPrice: " + price : "") +
+    "\n\nWould you like to know more or place an order? We're happy to help!";
+
+  const faqs =
+    "Q: What is " + product + "?\n" +
+    "A: " + details +
+    "\n\nQ: How much does it cost?\n" +
+    "A: " + (price
+      ? "The listed price is " + price + ". Please contact the seller to confirm."
+      : "Please contact us for the current price.") +
+    "\n\nQ: How can I place an order?\n" +
+    "A: Send the seller a message to enquire and discuss ordering." +
+    "\n\nQ: How can I get more information?\n" +
+    "A: Contact the seller directly with any questions before purchasing.";
+
+  const hashtags =
+    "#" + product.replace(/[^a-zA-Z0-9]/g, "") +
+    " #ShopNow #ProductFinds #OnlineShopping #SmallBusiness #ShopLocal #QualityProducts";
+
+  document.getElementById("descriptionOut").textContent = productDescription;
+  document.getElementById("captionsOut").textContent = captions;
+  document.getElementById("whatsappOut").textContent = whatsapp;
+  document.getElementById("faqsOut").textContent = faqs;
+  document.getElementById("hashtagsOut").textContent = hashtags;
+
+  hasGeneratedContent = true;
+
+  document.getElementById("saveMessage").textContent = "";
+  document.getElementById("results").style.display = "block";
+  document.getElementById("results").scrollIntoView({ behavior: "smooth" });
 }
 
-function copyText(id){
-const text=document.getElementById(id).textContent;
-if(navigator.clipboard && window.isSecureContext){
-navigator.clipboard.writeText(text)
-.then(()=>alert("Copied successfully!"))
-.catch(()=>alert("Copy failed. Please select and copy the text manually."));
-}else{
-alert("Please select and copy the text manually.");
-}
+async function copyText(id) {
+  const text = document.getElementById(id).textContent;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("Copied successfully!");
+  } catch (error) {
+    alert("Copy failed. Please select and copy the text manually.");
+  }
 }
 
 async function signUp() {
+  const message = document.getElementById("authMessage");
   const email = document.getElementById("authEmail").value.trim();
   const password = document.getElementById("authPassword").value;
-  const message = document.getElementById("authMessage");
+
+  if (!window.sellkitSupabase) {
+    message.textContent = "Account connection is not ready. Please try again.";
+    return;
+  }
 
   if (!email || !password) {
     message.textContent = "Enter your email and password.";
@@ -209,90 +340,135 @@ async function signUp() {
     return;
   }
 
-  const { data, error } = await window.sellkitSupabase.auth.signUp({
-    email: email,
-    password: password,
-    options: {
-      emailRedirectTo: "https://phildarkart.github.io/Sellkit/"
-    }
-  });
+  message.textContent = "Creating your account...";
 
-  message.textContent = error
-    ? error.message
-    : "Account created! Check your email for the confirmation link.";
+  try {
+    const { data, error } = await window.sellkitSupabase.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: "https://phildarkart.github.io/Sellkit/"
+      }
+    });
+
+    message.textContent = error
+      ? error.message
+      : "Account created! Check your email for the confirmation link.";
+
+  } catch (error) {
+    message.textContent = "Something went wrong: " + error.message;
+  }
 }
 
 async function signIn() {
+  const message = document.getElementById("authMessage");
   const email = document.getElementById("authEmail").value.trim();
   const password = document.getElementById("authPassword").value;
-  const message = document.getElementById("authMessage");
 
-  const { data, error } = await window.sellkitSupabase.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
+  if (!window.sellkitSupabase) {
+    message.textContent = "Account connection is not ready. Please try again.";
+    return;
+  }
 
-  message.textContent = error
-    ? error.message
-    : "Welcome back! You're signed in.";
+  if (!email || !password) {
+    message.textContent = "Enter your email and password.";
+    return;
+  }
+
+  message.textContent = "Signing in...";
+
+  try {
+    const { data, error } = await window.sellkitSupabase.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    message.textContent = error
+      ? error.message
+      : "Welcome back! You're signed in.";
+
+  } catch (error) {
+    message.textContent = "Sign-in failed: " + error.message;
+  }
 }
 
 async function signOut() {
-  const { error } = await window.sellkitSupabase.auth.signOut();
+  const message = document.getElementById("authMessage");
 
-  document.getElementById("authMessage").textContent = error
-    ? error.message
-    : "You've signed out.";
+  if (!window.sellkitSupabase) {
+    message.textContent = "Account connection is not ready.";
+    return;
+  }
+
+  try {
+    const { error } = await window.sellkitSupabase.auth.signOut();
+
+    message.textContent = error
+      ? error.message
+      : "You've signed out.";
+
+  } catch (error) {
+    message.textContent = "Sign-out failed: " + error.message;
+  }
 }
 
 async function saveContent() {
   const message = document.getElementById("saveMessage");
 
-  const { data, error: userError } =
-    await window.sellkitSupabase.auth.getUser();
-
-  if (userError || !data.user) {
-    message.textContent = "Please sign in before saving your content.";
+  if (!window.sellkitSupabase) {
+    message.textContent = "Account connection is not ready. Please try again.";
     return;
   }
 
-  const product = document.getElementById("product").value.trim();
-
-  if (!product) {
-    message.textContent = "Please enter a product name first.";
+  if (!hasGeneratedContent) {
+    message.textContent = "Generate your content before saving.";
     return;
   }
 
-  const content = {
-    description: document.getElementById("descriptionOut").innerText,
-    captions: document.getElementById("captionsOut").innerText,
-    whatsapp: document.getElementById("whatsappOut").innerText,
-    faqs: document.getElementById("faqsOut").innerText,
-    hashtags: document.getElementById("hashtagsOut").innerText
-  };
+  message.textContent = "Saving your content...";
 
-  const { error } = await window.sellkitSupabase
-    .from("saved_content")
-    .insert({
-      user_id: data.user.id,
-      product_name: product,
-      content: content
-    });
+  try {
+    const { data, error: userError } =
+      await window.sellkitSupabase.auth.getUser();
 
-  message.textContent = error
-    ? "Could not save: " + error.message
-    : "Your content has been saved successfully!";
+    if (userError || !data.user) {
+      message.textContent = "Please sign in before saving your content.";
+      return;
+    }
+
+    const product = document.getElementById("product").value.trim();
+
+    const content = {
+      description: document.getElementById("descriptionOut").textContent,
+      captions: document.getElementById("captionsOut").textContent,
+      whatsapp: document.getElementById("whatsappOut").textContent,
+      faqs: document.getElementById("faqsOut").textContent,
+      hashtags: document.getElementById("hashtagsOut").textContent
+    };
+
+    const { error } = await window.sellkitSupabase
+      .from("saved_content")
+      .insert({
+        user_id: data.user.id,
+        product_name: product,
+        content: content
+      });
+
+    message.textContent = error
+      ? "Could not save: " + error.message
+      : "Your content has been saved successfully!";
+
+  } catch (error) {
+    message.textContent = "Save failed: " + error.message;
+  }
 }
+</script>
 
+<script
+  src="https://unpkg.com/@supabase/supabase-js@2"
+  onload="initSupabase()"
+  onerror="document.getElementById('authMessage').textContent='Supabase library could not load. The content generator is still available.'">
 </script>
-<!--
-<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
-<script>
-window.sellkitSupabase = window.supabase.createClient(
-  "https://omgzjbzkcfltbtddihgk.supabase.co",
-  "sb_publishable_pRRIwYkQajhBjxhS3TbB7Q_QNn6oczO"
-);
-</script>
--->
+
 </body>
 </html>
