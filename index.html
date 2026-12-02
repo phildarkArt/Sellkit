@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>SellKit - Smarter Selling</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fa;
+  color: #172033;
+}
+
+header {
+  background: #101827;
+  color: white;
+  padding: 22px 20px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span { color: #65d6a0; }
+
+header p {
+  color: #b9c4d5;
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+main {
+  max-width: 620px;
+  margin: 30px auto;
+  padding: 0 18px;
+}
+
+.intro { margin-bottom: 25px; }
+
+.intro h1 {
+  font-size: 29px;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.intro p {
+  color: #657086;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px rgba(0,0,0,.04);
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 17px 0 8px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce2eb;
+  border-radius: 9px;
+  font-size: 15px;
+  background: white;
+  color: #172033;
+  outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #239b70;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 95px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+.generate {
+  background: #159568;
+  color: white;
+  width: 100%;
+  padding: 16px;
+  margin-top: 23px;
+  font-size: 16px;
+}
+
+.generate:active { opacity: .8; }
+
+#results {
+  display: none;
+  margin-top: 25px;
+}
+
+.result-card {
+  background: white;
+  padding: 18px;
+  border-radius: 13px;
+  margin-bottom: 13px;
+  border: 1px solid #e4e8ef;
+}
+
+.result-card h3 {
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+
+.result-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4a566b;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  background: #e7f5ee;
+  color: #137d58;
+  padding: 10px 15px;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #8791a2;
+  font-size: 12px;
+  padding: 30px 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Sell<span>Kit.</span></div>
+  <p>Your products deserve better marketing.</p>
+</header>
+
+<main>
+
+<section class="intro">
+  <h1>Turn your products into sales content.</h1>
+  <p>Enter a few details about your product. SellKit will create promotional content ready for your social media.</p>
+</section>
+
+<section class="panel">
+
+  <h2>Create your sales kit</h2>
+
+  <form id="salesForm">
+
+    <label for="product">Product name</label>
+    <input id="product" placeholder="e.g. Luxury perfume" required>
+
+    <label for="description">Describe your product</label>
+    <textarea id="description" placeholder="What makes your product special?" required></textarea>
+
+    <label for="price">Product price</label>
+    <input id="price" placeholder="e.g. ₦15,000">
+
+    <label for="audience">Who are you selling to?</label>
+    <input id="audience" placeholder="e.g. Men and women">
+
+    <label for="platform">Choose your platform</label>
+    <select id="platform">
+      <option>Instagram</option>
+      <option>WhatsApp</option>
+      <option>Facebook</option>
+      <option>TikTok</option>
+      <option>X</option>
+    </select>
+
+    <button class="generate" type="submit">
+      Generate my sales kit →
+    </button>
+
+  </form>
+</section>
+
+<section id="results">
+  <h2>Your generated sales kit</h2>
+
+  <div id="output"></div>
+</section>
+
+</main>
+
+<footer>
+  SellKit · Built for smarter social selling.
+</footer>
+
+<script>
+const form = document.getElementById("salesForm");
+const results = document.getElementById("results");
+const output = document.getElementById("output");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const product = document.getElementById("product").value.trim();
+  const description = document.getElementById("description").value.trim();
+  const price = document.getElementById("price").value.trim();
+  const audience = document.getElementById("audience").value.trim() || "everyone";
+  const platform = document.getElementById("platform").value;
+
+  const captions = [
+    `Looking for something special? ${product} is here for you!\n\n${description}\n\nPerfect for ${audience}. Discover yours today!`,
+    `It's time to upgrade your experience!\n\nMeet ${product}.\n${description}\n\nSend us a message to order yours.`,
+    `Why settle for ordinary when you can choose ${product}?\n\n${description}\n\nYour next favourite is waiting for you!`
+  ];
+
+  const priceText = price ? `Price: ${price}` : "Message us for pricing.";
+
+  const whatsapp = `Hello! I'm interested in purchasing ${product}.\n\n${priceText}\n\nPlease let me know how to place my order.`;
+
+  const faqs = `Q: What is ${product}?\nA: ${description}\n\nQ: Who is it suitable for?\nA: It is intended for ${audience}.\n\nQ: How much does it cost?\nA: ${priceText}\n\nQ: How can I order?\nA: Send us a direct message to get started.\n\nQ: How can I get more information?\nA: Contact the seller directly.`;
+
+  const hashtags = `#${product.replace(/[^a-zA-Z0-9]/g, "")} #OnlineShopping #ShopNow #SmallBusiness #${platform}`;
+
+  const items = [
+    ["Product description", `${product}\n\n${description}\n\n${priceText}`],
+    ["Sales caption 1", captions[0]],
+    ["Sales caption 2", captions[1]],
+    ["Sales caption 3", captions[2]],
+    ["WhatsApp sales message", whatsapp],
+    ["Customer FAQs", faqs],
+    ["Suggested hashtags", hashtags]
+  ];
+
+  output.replaceChildren();
+
+  items.forEach(function(item) {
+    const card = document.createElement("div");
+    card.className = "result-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = item[0];
+
+    const content = document.createElement("div");
+    content.className = "result-text";
+    content.textContent = item[1];
+
+    const button = document.createElement("button");
+    button.className = "copy";
+    button.textContent = "Copy";
+
+    button.addEventListener("click", async function() {
+      try {
+        await navigator.clipboard.writeText(item[1]);
+        button.textContent = "Copied!";
+      } catch {
+        button.textContent = "Copy unavailable";
+      }
+    });
+
+    card.append(heading, content, button);
+    output.appendChild(card);
+  });
+
+  results.style.display = "block";
+  results.scrollIntoView({ behavior: "smooth" });
+});
+</script>
+
+</body>
+</html>
