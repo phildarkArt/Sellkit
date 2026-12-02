@@ -245,6 +245,45 @@ async function signOut() {
     : "You've signed out.";
 }
 
+async function saveContent() {
+  const message = document.getElementById("saveMessage");
+
+  const { data, error: userError } =
+    await window.sellkitSupabase.auth.getUser();
+
+  if (userError || !data.user) {
+    message.textContent = "Please sign in before saving your content.";
+    return;
+  }
+
+  const product = document.getElementById("product").value.trim();
+
+  if (!product) {
+    message.textContent = "Please enter a product name first.";
+    return;
+  }
+
+  const content = {
+    description: document.getElementById("descriptionOut").innerText,
+    captions: document.getElementById("captionsOut").innerText,
+    whatsapp: document.getElementById("whatsappOut").innerText,
+    faqs: document.getElementById("faqsOut").innerText,
+    hashtags: document.getElementById("hashtagsOut").innerText
+  };
+
+  const { error } = await window.sellkitSupabase
+    .from("saved_content")
+    .insert({
+      user_id: data.user.id,
+      product_name: product,
+      content: content
+    });
+
+  message.textContent = error
+    ? "Could not save: " + error.message
+    : "Your content has been saved successfully!";
+}
+
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
