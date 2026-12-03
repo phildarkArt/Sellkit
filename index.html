@@ -420,7 +420,39 @@ async function signIn() {
   }
 }
 
-async function signOut() {
+async function resetPassword() {
+  const message = document.getElementById("authMessage");
+  const email = document.getElementById("authEmail").value.trim();
+
+  if (!window.sellkitSupabase) {
+    message.textContent = "Account connection is not ready.";
+    return;
+  }
+
+  if (!email) {
+    message.textContent = "Enter your email address first.";
+    return;
+  }
+
+  message.textContent = "Sending password reset link...";
+
+  try {
+    const { error } = await window.sellkitSupabase.auth.resetPasswordForEmail(
+      email,
+      {
+        redirectTo: "https://phildarkart.github.io/Sellkit/"
+      }
+    );
+
+    message.textContent = error
+      ? error.message
+      : "Check your email for the password reset link.";
+
+  } catch (error) {
+    message.textContent = "Password reset failed: " + error.message;
+  }
+}
+  async function signOut() {
   const message = document.getElementById("authMessage");
 
   if (!window.sellkitSupabase) {
