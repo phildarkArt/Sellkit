@@ -172,7 +172,7 @@ footer {
   <button class="generate" onclick="generateContent()">Generate my content</button>
 </section>
 
-<section id="results">
+<section id="results" style="display:none;">
 
   <div class="result">
     <h3>Product description</h3>
@@ -219,11 +219,13 @@ let hasGeneratedContent = false;
 function updateSellKitAccess(session) {
   const accountPanel = document.getElementById("accountPanel");
   const generatorPanel = document.getElementById("generatorPanel");
+  const resultsPanel = document.getElementById("results");
 
   const signedIn = !!session;
 
   accountPanel.style.display = signedIn ? "none" : "block";
   generatorPanel.style.display = signedIn ? "block" : "none";
+  resultsPanel.style.display = signedIn ? "block" : "none";
 }
 async function initSupabase() {
   try {
