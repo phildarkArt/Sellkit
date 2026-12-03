@@ -126,7 +126,11 @@ footer {
 
 <main>
 
-<section class="panel" id="accountPanel">
+  <!-- =================================
+     1. ACCOUNT & AUTHENTICATION
+================================= -->
+
+  <section class="panel" id="accountPanel">
   <h2>SellKit Account</h2>
   <p>Create an account or sign in to access your personal workspace.</p>
 
@@ -144,7 +148,11 @@ footer {
   <p class="status" id="authMessage">Connecting to SellKit accounts...</p>
 </section>
 
-<section class="panel" id="resetPanel" style="display:none;">
+<!-- =================================
+     2. PASSWORD RECOVERY
+================================= -->
+
+  <section class="panel" id="resetPanel" style="display:none;">
 
   <h2>Reset Your Password</h2>
   <p>Enter your new password below.</p>
@@ -159,8 +167,11 @@ footer {
   <p class="status" id="resetMessage"></p>
 
 </section>
+<!-- =================================
+     3. CONTENT GENERATOR
+================================= -->
 
-<section class="panel" id="generatorPanel" style="display:none;">
+  <section class="panel" id="generatorPanel" style="display:none;">
   <h2>Create your marketing content</h2>
 
   <button type="button" onclick="signOut()">Sign out</button>
@@ -188,8 +199,11 @@ footer {
 
   <button class="generate" onclick="generateContent()">Generate my content</button>
 </section>
+<!-- =================================
+     4. GENERATED CONTENT & RESULTS
+================================= -->
 
-<section id="results" style="display:none;">
+  <section id="results" style="display:none;">
 
   <div class="result">
     <h3>Product description</h3>
@@ -228,11 +242,18 @@ footer {
 
 </section>
 </main>
+<!-- =================================
+     5. FOOTER
+================================= -->
 
-<footer>SellKit · Better marketing starts here.</footer>
+  <footer>SellKit · Better marketing starts here.</footer>
 
 <script>
-let hasGeneratedContent = false;
+// =================================
+// 6. MAIN JAVASCRIPT
+// =================================
+ 
+  let hasGeneratedContent = false;
 function updateSellKitAccess(session) {
   const accountPanel = document.getElementById("accountPanel");
   const generatorPanel = document.getElementById("generatorPanel");
@@ -244,7 +265,10 @@ function updateSellKitAccess(session) {
   generatorPanel.style.display = signedIn ? "block" : "none";
   resultsPanel.style.display = signedIn ? "block" : "none";
 }
-async function initSupabase() {
+// =================================
+// 7. SUPABASE CONNECTION & SESSION
+// =================================
+  async function initSupabase() {
   try {
     if (!window.supabase) {
       throw new Error("Supabase library did not load.");
@@ -375,8 +399,11 @@ async function copyText(id) {
     alert("Copy failed. Please select and copy the text manually.");
   }
 }
+// =================================
+// 8. ACCOUNT FUNCTIONS
+// =================================
 
-async function signUp() {
+  async function signUp() {
   const message = document.getElementById("authMessage");
   const email = document.getElementById("authEmail").value.trim();
   const password = document.getElementById("authPassword").value;
@@ -447,8 +474,11 @@ async function signIn() {
     message.textContent = "Sign-in failed: " + error.message;
   }
 }
+// =================================
+// 9. PASSWORD RECOVERY FUNCTIONS
+// =================================
 
-async function resetPassword() {
+  async function resetPassword() {
   const message = document.getElementById("authMessage");
   const email = document.getElementById("authEmail").value.trim();
 
@@ -528,8 +558,11 @@ async function resetPassword() {
     message.textContent = "Sign-out failed: " + error.message;
   }
 }
+// =================================
+// 10. SAVED CONTENT FUNCTIONS
+// =================================
 
-async function saveContent() {
+  async function saveContent() {
   const message = document.getElementById("saveMessage");
 
   if (!window.sellkitSupabase) {
@@ -579,6 +612,16 @@ async function saveContent() {
     message.textContent = "Save failed: " + error.message;
   }
 }
+  } catch (error) {
+    message.textContent = "Save failed: " + error.message;
+  }
+}
+
+// =================================
+// 11. END OF MAIN JAVASCRIPT
+// =================================
+
+</script>
 </script>
 
 <script
