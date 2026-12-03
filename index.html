@@ -126,10 +126,61 @@ footer {
 
 <main>
 
-  <!-- =================================
-     1. ACCOUNT & AUTHENTICATION
+  
+<!-- =================================
+     SELLKIT LANDING PAGE
 ================================= -->
 
+<section class="panel" id="landingPanel">
+
+  <h1>Turn Your Products Into Sales Content.</h1>
+
+  <p>
+    Stop struggling with what to post.
+    SellKit helps you create product descriptions,
+    sales captions, WhatsApp messages and more.
+  </p>
+
+  <button
+    class="account-button"
+    type="button"
+    onclick="document.getElementById('accountPanel').scrollIntoView({behavior:'smooth'});">
+    Get Started — It's Free
+  </button>
+
+  <h2>Everything You Need to Sell Better</h2>
+
+  <h3>Product Descriptions</h3>
+  <p>Present your products with clear and attractive descriptions.</p>
+
+  <h3>Sales Captions</h3>
+  <p>Create engaging captions for your social media platforms.</p>
+
+  <h3>WhatsApp Sales Messages</h3>
+  <p>Prepare persuasive messages to share with potential customers.</p>
+
+  <h3>FAQs and Hashtags</h3>
+  <p>Make your product marketing easier and more organised.</p>
+
+  <h2>Less Stress. Better Marketing.</h2>
+
+  <p>
+    Whether you sell fashion, gadgets, beauty products
+    or everyday items, SellKit helps you market with confidence.
+  </p>
+
+  <button
+    class="account-button"
+    type="button"
+    onclick="document.getElementById('accountPanel').scrollIntoView({behavior:'smooth'});">
+    Create Your Free Account
+  </button>
+
+</section>
+
+<!-- =================================
+     ACCOUNT & AUTHENTICATION
+================================= -->
   <section class="panel" id="accountPanel">
   <h2>SellKit Account</h2>
   <p>Create an account or sign in to access your personal workspace.</p>
@@ -254,16 +305,20 @@ footer {
 // =================================
  
   let hasGeneratedContent = false;
+
 function updateSellKitAccess(session) {
+  const landingPanel = document.getElementById("landingPanel");
   const accountPanel = document.getElementById("accountPanel");
   const generatorPanel = document.getElementById("generatorPanel");
   const resultsPanel = document.getElementById("results");
 
   const signedIn = !!session;
 
+  landingPanel.style.display = signedIn ? "none" : "block";
   accountPanel.style.display = signedIn ? "none" : "block";
   generatorPanel.style.display = signedIn ? "block" : "none";
   resultsPanel.style.display = signedIn ? "block" : "none";
+}
 }
 // =================================
 // 7. SUPABASE CONNECTION & SESSION
@@ -292,6 +347,7 @@ function updateSellKitAccess(session) {
     const resetPanel = document.getElementById("resetPanel");
 
     if (event === "PASSWORD_RECOVERY") {
+      document.getElementById("landingPanel").style.display = "none";
       document.getElementById("accountPanel").style.display = "none";
       document.getElementById("generatorPanel").style.display = "none";
       document.getElementById("results").style.display = "none";
