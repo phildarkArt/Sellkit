@@ -262,11 +262,23 @@ async function initSupabase() {
 
     updateSellKitAccess(data.session);
 
-    window.sellkitSupabase.auth.onAuthStateChange(
-      (_event, session) => {
-        updateSellKitAccess(session);
-      }
-    );
+ window.sellkitSupabase.auth.onAuthStateChange(
+  (event, session) => {
+
+    const resetPanel = document.getElementById("resetPanel");
+
+    if (event === "PASSWORD_RECOVERY") {
+      document.getElementById("accountPanel").style.display = "none";
+      document.getElementById("generatorPanel").style.display = "none";
+      document.getElementById("results").style.display = "none";
+      resetPanel.style.display = "block";
+      return;
+    }
+
+    resetPanel.style.display = "none";
+    updateSellKitAccess(session);
+  }
+);
 
     document.getElementById("authMessage").textContent =
       data.session
