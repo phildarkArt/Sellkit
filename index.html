@@ -214,8 +214,16 @@ footer {
 
 <script>
 let hasGeneratedContent = false;
+function updateSellKitAccess(session) {
+  const accountPanel = document.getElementById("accountPanel");
+  const generatorPanel = document.getElementById("generatorPanel");
 
-function initSupabase() {
+  const signedIn = !!session;
+
+  accountPanel.style.display = signedIn ? "none" : "block";
+  generatorPanel.style.display = signedIn ? "block" : "none";
+}
+async function initSupabase() {
   try {
     if (!window.supabase) {
       throw new Error("Supabase library did not load.");
@@ -226,8 +234,23 @@ function initSupabase() {
       "sb_publishable_pRRIwYkQajhBjxhS3TbB7Q_QNn6oczO"
     );
 
+    const { data, error } =
+      await window.sellkitSupabase.auth.getSession();
+
+    if (error) throw error;
+
+    updateSellKitAccess(data.session);
+
+    window.sellkitSupabase.auth.onAuthStateChange(
+      (_event, session) => {
+        updateSellKitAccess(session);
+      }
+    );
+
     document.getElementById("authMessage").textContent =
-      "SellKit accounts are ready. You can sign in or create an account.";
+      data.session
+        ? "Welcome back! You're signed in."
+        : "Sign in or create an account to continue.";
 
   } catch (error) {
     document.getElementById("authMessage").textContent =
