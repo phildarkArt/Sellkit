@@ -466,7 +466,7 @@ function updateSellKitAccess(session) {
   generatorPanel.style.display = signedIn ? "block" : "none";
   resultsPanel.style.display = signedIn ? "block" : "none";
 }
-}
+
 // =================================
 // 7. SUPABASE CONNECTION & SESSION
 // =================================
@@ -811,8 +811,6 @@ async function signIn() {
       ? "Could not save: " + error.message
       : "Your content has been saved successfully!";
 
- 
-}
   } catch (error) {
     message.textContent = "Save failed: " + error.message;
   }
