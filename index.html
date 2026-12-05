@@ -439,6 +439,22 @@ footer {
   </div>
 
 </section>
+
+<!-- =================================
+     4B. MY SAVED CONTENT
+================================= -->
+
+<section class="panel" id="savedContentPanel">
+  <h2>My Saved Content</h2>
+  <p>Access your previously saved product content.</p>
+
+  <div id="savedContentList">
+    <p class="status">Your saved content will appear here.</p>
+  </div>
+
+  <p class="status" id="savedContentMessage"></p>
+</section>
+
 </main>
 <!-- =================================
      5. FOOTER
@@ -509,7 +525,11 @@ function updateSellKitAccess(session) {
     }
 
     resetPanel.style.display = "none";
-    updateSellKitAccess(session);
+updateSellKitAccess(session);
+
+if (session) {
+  loadSavedContent();
+}
   }
 );
 
@@ -821,6 +841,67 @@ async function signIn() {
     message.textContent = "Save failed: " + error.message;
   }
 }
+
+async function loadSavedContent() {
+  const list = document.getElementById("savedContentList");
+  const message = document.getElementById("savedContentMessage");
+
+  if (!window.sellkitSupabase) {
+    message.textContent = "Account connection is not ready.";
+    return;
+  }
+
+  list.innerHTML = "<p>Loading your saved content...</p>";
+
+  try {
+    const { data: userData, error: userError } =
+      await window.sellkitSupabase.auth.getUser();
+
+    if (userError || !userData.user) {
+      list.innerHTML = "";
+      message.textContent = "Please sign in to view your saved content.";
+      return;
+    }
+
+    const { data, error } = await window.sellkitSupabase
+      .from("saved_content")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      list.innerHTML = "<p>You haven't saved any content yet.</p>";
+      return;
+    }
+
+    list.innerHTML = "";
+
+    data.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "result";
+
+      const heading = document.createElement("h3");
+      heading.textContent = item.product_name;
+
+      const date = document.createElement("p");
+      date.className = "status";
+      date.textContent = new Date(item.created_at).toLocaleDateString();
+
+      card.appendChild(heading);
+      card.appendChild(date);
+
+      list.appendChild(card);
+    });
+
+    message.textContent = "Your saved content is ready.";
+
+  } catch (error) {
+    list.innerHTML = "";
+    message.textContent = "Could not load saved content: " + error.message;
+  }
+}
+
 
 // =================================
 // 11. END OF MAIN JAVASCRIPT
