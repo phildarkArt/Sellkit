@@ -434,9 +434,15 @@ footer {
   </div>
 
   <div class="result">
-    <button class="generate" onclick="saveContent()">Save my content</button>
-    <p class="status" id="saveMessage"></p>
-  </div>
+  <button class="generate" onclick="saveContent()">Save my content</button>
+  <p class="status" id="saveMessage"></p>
+
+  <button class="account-button" type="button"
+    onclick="document.getElementById('savedContentPanel').scrollIntoView({ behavior: 'smooth' })">
+    My Saved Content
+  </button>
+</div>
+
 
 </section>
 
