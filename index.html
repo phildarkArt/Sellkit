@@ -465,6 +465,12 @@ function updateSellKitAccess(session) {
   accountPanel.style.display = signedIn ? "none" : "block";
   generatorPanel.style.display = signedIn ? "block" : "none";
   resultsPanel.style.display = signedIn ? "block" : "none";
+  resultsPanel.style.display = signedIn ? "block" : "none";
+
+  if (signedIn) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
 }
 
 // =================================
